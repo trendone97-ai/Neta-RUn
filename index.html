@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script><title>Run Neta</title>
+<html lang="en"><head><meta charset="utf-8"><title>Run Neta</title>
 <meta name="claude:search" content="Run Neta is a funny endless-runner game for phones. Swipe to dodge cows, barricades and scam files while a cartoon neta collects votes and shouts slogans. Six fictional politicians and six levels unlock one by one. Full 3D low-poly Indian election street with chibi netas, similar to Subway Surfers."/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2b1a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Run Neta">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <style>
 :root{--ink:#2b1a6b;--gold:#ffb300;--red:#e23b2e;--chai:#3a2418;--paper:#fff4d6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -222,18 +226,29 @@ for(const p of PT){p.l-=dt;p.v.y-=9*dt;p.m.position.addScaledVector(p.v,dt);if(p
 const sk=g&&g.shake>0?.25:0;ZC.position.set(ZX*.5+(Math.random()-.5)*sk,5.6+(Math.random()-.5)*sk,9.5);ZC.lookAt(ZX*.3,1.7,-9);
 ZR.render(ZS,ZC)}
 requestAnimationFrame(frame);
-</script><script>
+</script><style>
+#inst{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:none;background:#ffb300;color:#2a1608;border:0;border-radius:30px;padding:10px 22px;font:800 17px "Trebuchet MS",system-ui,sans-serif;box-shadow:0 4px 0 #e23b2e;cursor:pointer}
+#im{position:fixed;inset:0;z-index:30;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}
+#im div{background:#fff4d6;color:#2a1608;border-radius:18px;padding:18px 20px;max-width:340px;font:600 16px/1.45 "Trebuchet MS",system-ui,sans-serif;text-align:center}
+#im b{display:block;font-size:20px;margin-bottom:6px}#im button{margin-top:12px;background:#2b1a6b;color:#fff;border:0;border-radius:20px;padding:8px 22px;font:800 16px system-ui,sans-serif}
+</style>
+<button id="inst">Install Run Neta</button>
+<div id="im"><div><b>Install Run Neta</b><span id="imt"></span><br><button id="imc">OK</button></div></div>
+<script>
 (function(){
-var sdk=null,ready=(async function(){try{if(window.CrazyGames&&CrazyGames.SDK){await CrazyGames.SDK.init();sdk=CrazyGames.SDK}}catch(e){}})();
-function gp(f){try{sdk&&sdk.game&&sdk.game[f]&&sdk.game[f]()}catch(e){}}
-var _s=start,_o=over;
-start=function(i){_s(i);ready.then(function(){gp('gameplayStart')})};
-over=function(w){gp('gameplayStop');if(w)gp('happytime');_o(w)};
-var c=document.getElementById('c'),mx=0,my=0,md=0;
-c.addEventListener('mousedown',function(e){mx=e.clientX;my=e.clientY;md=1});
-addEventListener('mouseup',function(e){if(!md)return;md=0;var dx=e.clientX-mx,dy=e.clientY-my;
-if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>24)mv(dx>0?1:-1);else if(dy<-24)jp();else{var r=c.getBoundingClientRect();mv(e.clientX>r.left+r.width/2?1:-1)}});
-document.addEventListener('touchend',function(){try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}});
+var b=document.getElementById('inst'),m=document.getElementById('im'),t=document.getElementById('imt'),dp=null;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+addEventListener('appinstalled',function(){sa=true;b.style.display='none'});
+function show(s){t.innerHTML=s;m.style.display='flex'}
+b.onclick=function(){
+ if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
+ if(ios)show('1. Open this page in <b style="display:inline">Safari</b>.<br>2. Tap the <b style="display:inline">Share</b> button (square with an arrow).<br>3. Scroll down and tap <b style="display:inline">Add to Home Screen</b>, then <b style="display:inline">Add</b>.');
+ else show('Tap the browser menu (three dots), then choose <b style="display:inline">Install app</b> or <b style="display:inline">Add to Home screen</b>.')};
+document.getElementById('imc').onclick=function(){m.style.display='none'};
+setInterval(function(){var menu=(typeof g==='undefined'||g===null||g.end);b.style.display=(!sa&&menu)?'block':'none'},400);
 })();
 </script>
 </body></html>
