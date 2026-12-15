@@ -1,0 +1,32 @@
+RUN NETA - CrazyGames submission details (copy and paste)
+
+TITLE
+Run Neta
+
+SHORT DESCRIPTION
+A funny 3D endless runner. Dodge cows, roadblocks and press cameras, collect votes and win every constituency!
+
+LONG DESCRIPTION
+Run Neta is a fast, funny 3D endless runner set on a colourful Indian election street. Pick up your fictional neta, swipe through three lanes, jump over scam files and barricades, and collect golden ballot boxes to win each constituency. Every win unlocks the next neta and a harder level.
+
+Meet 8 original cartoon netas, each with their own look, slogans and one-liners. Crash into a cow or a camera and they shout a funny line back at you. Grab the Chai Shield to survive one hit, or the Loudspeaker for double votes.
+
+All characters are fictional and made up for fun.
+
+FEATURES
+- 8 levels, 8 unlockable netas
+- One-thumb swipe controls
+- Funny crash slogans for every obstacle
+- Chai Shield and Loudspeaker power-ups
+- Progress saved on your device
+
+HOW TO PLAY (INSTRUCTIONS)
+Mobile: Swipe left or right to change lane. Swipe up to jump. Tap the left or right side of the screen to move.
+Desktop: Arrow Left / Arrow Right to change lane. Arrow Up or Space to jump. Mouse drag also works.
+Collect enough votes in a level to unlock the next neta.
+
+CATEGORY: Action / Runner (Hypercasual)
+TAGS: runner, endless runner, 3d, funny, arcade, mobile, casual, one finger, swipe, collect
+DEVICES: Desktop and mobile (landscape and portrait)
+ORIENTATION: Both
+INITIAL DOWNLOAD SIZE: about 0.6 MB (limit 50 MB; 20 MB for the mobile home page)
